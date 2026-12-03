@@ -1,6 +1,7 @@
 const Joi = require("joi");
 const mongoose = require("mongoose")
 const jwt = require("jsonwebtoken")
+const passwordComplexity = require("joi-password-complexity")
 
 const UserSchema = new mongoose.Schema({
     email:{
@@ -14,7 +15,7 @@ const UserSchema = new mongoose.Schema({
     password:{
         type:String,
         required:true,
-        minlength:3,
+        minlength:8,
         trim:true
     },
     userName:{
@@ -40,9 +41,9 @@ const User = mongoose.model("User",UserSchema);
 
 function validateRegisterUser(obj){
     const schema = Joi.object({
-        email:Joi.string().trim().min(10).max(80).required().email(),
-        password:Joi.string().trim().min(3).required(),
-        userName:Joi.string().trim().min(3).max(30).required(),
+        email: Joi.string().trim().min(10).max(80).required().email(),
+        password: passwordComplexity().required(),
+        userName: Joi.string().trim().min(3).max(30).required(),
 
     });
     return schema.validate(obj);
@@ -51,6 +52,13 @@ function validateRegisterUser(obj){
 function validateLoginUser(obj){
     const schema = Joi.object({
         email:Joi.string().trim().min(10).max(80).required().email(),
+        password:Joi.string().trim().min(3).required(),
+    });
+    return schema.validate(obj);
+}
+
+function validateChangePassword(obj){
+    const schema = Joi.object({
         password:Joi.string().trim().min(3).required(),
     });
     return schema.validate(obj);
@@ -71,4 +79,5 @@ module.exports = {
     validateRegisterUser,
     validateLoginUser,
     validateUpdateUser,
+    validateChangePassword,
 };

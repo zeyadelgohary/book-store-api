@@ -1,0 +1,13 @@
+const express = require("express");
+const { getForgetPasswordView, sendForgetPasswordLink , getResetPasswordView, resetThePassword} = require("../controllers/passwordController");
+const router = express.Router();
+
+// password/forgot-password
+router.route("/forgot-password").get(getForgetPasswordView).post(sendForgetPasswordLink);
+
+router
+    .route("/reset-password/:userId/:token")
+    .get(getResetPasswordView)
+    .post(resetThePassword)
+
+module.exports = router
